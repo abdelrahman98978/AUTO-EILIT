@@ -721,6 +721,281 @@ header {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* ===== نموذج الحجز السريع ===== */
+.booking-widget {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 30px;
+    margin-top: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.quick-booking {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.booking-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.booking-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.booking-field label {
+    color: var(--dark-color);
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.booking-field label i {
+    color: var(--primary-color);
+    margin-left: 5px;
+}
+
+.booking-field select,
+.booking-field input {
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.booking-field select:focus,
+.booking-field input:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+}
+
+.btn-search {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.btn-search i {
+    margin-left: 10px;
+}
+
+/* ===== تحديث بطاقات السيارات ===== */
+.car-pricing {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.price-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.price-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.price-value {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.btn-book {
+    width: 100%;
+}
+
+/* ===== النافذة المنبثقة للحجز ===== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: white;
+    margin: 2% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideDown 0.3s ease;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    color: var(--primary-color);
+}
+
+.modal-car-info {
+    background: linear-gradient(135deg, var(--primary-color), #ff6b6b);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.selected-car-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+}
+
+.car-daily-price {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.extras-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.extra-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.extra-item:hover {
+    background-color: #e9ecef;
+}
+
+.extra-item input[type="checkbox"] {
+    margin-left: 10px;
+    width: auto;
+}
+
+.booking-summary {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.booking-summary h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--dark-color);
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item.total {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 2px solid var(--primary-color);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+}
+
+/* ===== الإشعارات ===== */
+.notification {
+    position: fixed;
+    top: 100px;
+    right: -400px;
+    background-color: white;
+    padding: 20px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 300px;
+    max-width: 400px;
+    transition: right 0.3s ease;
+}
+
+.notification.show {
+    right: 30px;
+}
+
+.notification-success {
+    border-right: 5px solid #28a745;
+}
+
+.notification-success i {
+    color: #28a745;
+    font-size: 1.5rem;
+}
+
+.notification-error {
+    border-right: 5px solid #dc3545;
+}
+
+.notification-error i {
+    color: #dc3545;
+    font-size: 1.5rem;
+}
+
 /* ===== زر العودة للأعلى ===== */
 .back-to-top {
     position: fixed;
@@ -890,6 +1165,49 @@ header {
     .newsletter-form button {
         border-radius: var(--border-radius);
         width: 100%;
+    }
+
+    .booking-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .extras-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+        margin: 5% auto;
+    }
+
+    .booking-widget {
+        padding: 20px;
+    }
+}
+
+/* ===== رسوم متحركة إضافية ===== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 

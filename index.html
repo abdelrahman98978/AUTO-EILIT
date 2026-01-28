@@ -46,11 +46,58 @@
     <!-- قسم الصفحة الرئيسية -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1 id="hero-title" data-ar="أفخم السيارات بأفضل الأسعار" data-en="Luxury Cars at Best Prices">أفخم السيارات بأفضل الأسعار</h1>
-            <p id="hero-subtitle" data-ar="اكتشف مجموعتنا الحصرية من السيارات الفاخرة والرياضية" data-en="Discover our exclusive collection of luxury and sports cars">اكتشف مجموعتنا الحصرية من السيارات الفاخرة والرياضية</p>
-            <div class="hero-buttons">
-                <a href="#cars" class="btn btn-primary" id="browse-cars-btn" data-ar="استعرض السيارات" data-en="Browse Cars">استعرض السيارات</a>
-                <a href="#contact" class="btn btn-secondary" id="contact-btn" data-ar="تواصل معنا" data-en="Contact Us">تواصل معنا</a>
+            <h1 id="hero-title" data-ar="استأجر سيارة أحلامك اليوم" data-en="Rent Your Dream Car Today">استأجر سيارة أحلامك اليوم</h1>
+            <p id="hero-subtitle" data-ar="اكتشف مجموعتنا الحصرية من السيارات الفاخرة والرياضية للإيجار" data-en="Discover our exclusive collection of luxury and sports cars for rent">اكتشف مجموعتنا الحصرية من السيارات الفاخرة والرياضية للإيجار</p>
+            
+            <!-- نموذج الحجز السريع -->
+            <div class="booking-widget">
+                <form id="quick-booking-form" class="quick-booking">
+                    <div class="booking-row">
+                        <div class="booking-field">
+                            <label><i class="fas fa-map-marker-alt"></i> موقع الاستلام</label>
+                            <select id="pickup-location" required>
+                                <option value="">اختر الموقع</option>
+                                <option value="riyadh">الرياض</option>
+                                <option value="jeddah">جدة</option>
+                                <option value="dammam">الدمام</option>
+                                <option value="mecca">مكة</option>
+                                <option value="medina">المدينة</option>
+                            </select>
+                        </div>
+                        <div class="booking-field">
+                            <label><i class="fas fa-calendar-alt"></i> تاريخ الاستلام</label>
+                            <input type="date" id="pickup-date" required>
+                        </div>
+                        <div class="booking-field">
+                            <label><i class="fas fa-clock"></i> وقت الاستلام</label>
+                            <input type="time" id="pickup-time" value="10:00" required>
+                        </div>
+                    </div>
+                    <div class="booking-row">
+                        <div class="booking-field">
+                            <label><i class="fas fa-map-marker-alt"></i> موقع التسليم</label>
+                            <select id="dropoff-location" required>
+                                <option value="">اختر الموقع</option>
+                                <option value="riyadh">الرياض</option>
+                                <option value="jeddah">جدة</option>
+                                <option value="dammam">الدمام</option>
+                                <option value="mecca">مكة</option>
+                                <option value="medina">المدينة</option>
+                            </select>
+                        </div>
+                        <div class="booking-field">
+                            <label><i class="fas fa-calendar-alt"></i> تاريخ التسليم</label>
+                            <input type="date" id="dropoff-date" required>
+                        </div>
+                        <div class="booking-field">
+                            <label><i class="fas fa-clock"></i> وقت التسليم</label>
+                            <input type="time" id="dropoff-time" value="10:00" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-search">
+                        <i class="fas fa-search"></i> ابحث عن السيارات المتاحة
+                    </button>
+                </form>
             </div>
         </div>
     </section>
@@ -101,7 +148,7 @@
             </div>
             <div class="cars-grid">
                 <!-- سيارة 1 -->
-                <div class="car-card" data-category="luxury">
+                <div class="car-card" data-category="luxury" data-car-id="1" data-car-name="مرسيدس S-Class" data-daily-price="800" data-weekly-price="5000" data-monthly-price="18000">
                     <div class="car-image">
                         <img src="images/car1.jpg" alt="مرسيدس S-Class" class="placeholder-image">
                         <div class="car-tag">فاخرة</div>
@@ -109,16 +156,25 @@
                     <div class="car-details">
                         <h3>مرسيدس S-Class</h3>
                         <div class="car-specs">
-                            <span><i class="fas fa-calendar"></i> 2023</span>
-                            <span><i class="fas fa-tachometer-alt"></i> 0 كم</span>
+                            <span><i class="fas fa-users"></i> 5 مقاعد</span>
+                            <span><i class="fas fa-cog"></i> أوتوماتيك</span>
                             <span><i class="fas fa-gas-pump"></i> بنزين</span>
                         </div>
-                        <div class="car-price">750,000 ريال</div>
-                        <a href="#contact" class="btn btn-primary btn-sm">استفسار</a>
+                        <div class="car-pricing">
+                            <div class="price-item">
+                                <span class="price-label">يومي</span>
+                                <span class="price-value">800 ريال</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">أسبوعي</span>
+                                <span class="price-value">5,000 ريال</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-book" onclick="openBookingModal(this)">احجز الآن</button>
                     </div>
                 </div>
                 <!-- سيارة 2 -->
-                <div class="car-card" data-category="sports">
+                <div class="car-card" data-category="sports" data-car-id="2" data-car-name="بورش 911" data-daily-price="1200" data-weekly-price="7500" data-monthly-price="25000">
                     <div class="car-image">
                         <img src="images/car2.jpg" alt="بورش 911" class="placeholder-image">
                         <div class="car-tag">رياضية</div>
@@ -126,16 +182,25 @@
                     <div class="car-details">
                         <h3>بورش 911</h3>
                         <div class="car-specs">
-                            <span><i class="fas fa-calendar"></i> 2023</span>
-                            <span><i class="fas fa-tachometer-alt"></i> 0 كم</span>
+                            <span><i class="fas fa-users"></i> 2 مقاعد</span>
+                            <span><i class="fas fa-cog"></i> أوتوماتيك</span>
                             <span><i class="fas fa-gas-pump"></i> بنزين</span>
                         </div>
-                        <div class="car-price">850,000 ريال</div>
-                        <a href="#contact" class="btn btn-primary btn-sm">استفسار</a>
+                        <div class="car-pricing">
+                            <div class="price-item">
+                                <span class="price-label">يومي</span>
+                                <span class="price-value">1,200 ريال</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">أسبوعي</span>
+                                <span class="price-value">7,500 ريال</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-book" onclick="openBookingModal(this)">احجز الآن</button>
                     </div>
                 </div>
                 <!-- سيارة 3 -->
-                <div class="car-card" data-category="suv">
+                <div class="car-card" data-category="suv" data-car-id="3" data-car-name="رينج روفر" data-daily-price="900" data-weekly-price="5500" data-monthly-price="20000">
                     <div class="car-image">
                         <img src="images/car3.jpg" alt="رينج روفر" class="placeholder-image">
                         <div class="car-tag">دفع رباعي</div>
@@ -143,16 +208,25 @@
                     <div class="car-details">
                         <h3>رينج روفر</h3>
                         <div class="car-specs">
-                            <span><i class="fas fa-calendar"></i> 2023</span>
-                            <span><i class="fas fa-tachometer-alt"></i> 0 كم</span>
+                            <span><i class="fas fa-users"></i> 7 مقاعد</span>
+                            <span><i class="fas fa-cog"></i> أوتوماتيك</span>
                             <span><i class="fas fa-gas-pump"></i> بنزين</span>
                         </div>
-                        <div class="car-price">650,000 ريال</div>
-                        <a href="#contact" class="btn btn-primary btn-sm">استفسار</a>
+                        <div class="car-pricing">
+                            <div class="price-item">
+                                <span class="price-label">يومي</span>
+                                <span class="price-value">900 ريال</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">أسبوعي</span>
+                                <span class="price-value">5,500 ريال</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-book" onclick="openBookingModal(this)">احجز الآن</button>
                     </div>
                 </div>
                 <!-- سيارة 4 -->
-                <div class="car-card" data-category="luxury">
+                <div class="car-card" data-category="luxury" data-car-id="4" data-car-name="بي إم دبليو الفئة السابعة" data-daily-price="750" data-weekly-price="4800" data-monthly-price="17000">
                     <div class="car-image">
                         <img src="images/car4.jpg" alt="بي إم دبليو الفئة السابعة" class="placeholder-image">
                         <div class="car-tag">فاخرة</div>
@@ -160,16 +234,25 @@
                     <div class="car-details">
                         <h3>بي إم دبليو الفئة السابعة</h3>
                         <div class="car-specs">
-                            <span><i class="fas fa-calendar"></i> 2023</span>
-                            <span><i class="fas fa-tachometer-alt"></i> 0 كم</span>
+                            <span><i class="fas fa-users"></i> 5 مقاعد</span>
+                            <span><i class="fas fa-cog"></i> أوتوماتيك</span>
                             <span><i class="fas fa-gas-pump"></i> بنزين</span>
                         </div>
-                        <div class="car-price">700,000 ريال</div>
-                        <a href="#contact" class="btn btn-primary btn-sm">استفسار</a>
+                        <div class="car-pricing">
+                            <div class="price-item">
+                                <span class="price-label">يومي</span>
+                                <span class="price-value">750 ريال</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">أسبوعي</span>
+                                <span class="price-value">4,800 ريال</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-book" onclick="openBookingModal(this)">احجز الآن</button>
                     </div>
                 </div>
                 <!-- سيارة 5 -->
-                <div class="car-card" data-category="sports">
+                <div class="car-card" data-category="sports" data-car-id="5" data-car-name="فيراري 488" data-daily-price="2000" data-weekly-price="12000" data-monthly-price="40000">
                     <div class="car-image">
                         <img src="images/car5.jpg" alt="فيراري 488" class="placeholder-image">
                         <div class="car-tag">رياضية</div>
@@ -177,16 +260,25 @@
                     <div class="car-details">
                         <h3>فيراري 488</h3>
                         <div class="car-specs">
-                            <span><i class="fas fa-calendar"></i> 2023</span>
-                            <span><i class="fas fa-tachometer-alt"></i> 0 كم</span>
+                            <span><i class="fas fa-users"></i> 2 مقاعد</span>
+                            <span><i class="fas fa-cog"></i> أوتوماتيك</span>
                             <span><i class="fas fa-gas-pump"></i> بنزين</span>
                         </div>
-                        <div class="car-price">1,200,000 ريال</div>
-                        <a href="#contact" class="btn btn-primary btn-sm">استفسار</a>
+                        <div class="car-pricing">
+                            <div class="price-item">
+                                <span class="price-label">يومي</span>
+                                <span class="price-value">2,000 ريال</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">أسبوعي</span>
+                                <span class="price-value">12,000 ريال</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-book" onclick="openBookingModal(this)">احجز الآن</button>
                     </div>
                 </div>
                 <!-- سيارة 6 -->
-                <div class="car-card" data-category="suv">
+                <div class="car-card" data-category="suv" data-car-id="6" data-car-name="لكزس LX" data-daily-price="700" data-weekly-price="4200" data-monthly-price="15000">
                     <div class="car-image">
                         <img src="images/car6.jpg" alt="لكزس LX" class="placeholder-image">
                         <div class="car-tag">دفع رباعي</div>
@@ -194,12 +286,21 @@
                     <div class="car-details">
                         <h3>لكزس LX</h3>
                         <div class="car-specs">
-                            <span><i class="fas fa-calendar"></i> 2023</span>
-                            <span><i class="fas fa-tachometer-alt"></i> 0 كم</span>
+                            <span><i class="fas fa-users"></i> 7 مقاعد</span>
+                            <span><i class="fas fa-cog"></i> أوتوماتيك</span>
                             <span><i class="fas fa-gas-pump"></i> بنزين</span>
                         </div>
-                        <div class="car-price">550,000 ريال</div>
-                        <a href="#contact" class="btn btn-primary btn-sm">استفسار</a>
+                        <div class="car-pricing">
+                            <div class="price-item">
+                                <span class="price-label">يومي</span>
+                                <span class="price-value">700 ريال</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">أسبوعي</span>
+                                <span class="price-value">4,200 ريال</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary btn-sm btn-book" onclick="openBookingModal(this)">احجز الآن</button>
                     </div>
                 </div>
             </div>
@@ -457,11 +558,114 @@
     </script>
     <script src="https://cdn.jsdelivr.net/gh/WayneSimpson/n8n-chatbot-template@ba944c3/chat-widget.js"></script>
     <!-- Widget Script -->
-     <!-- زر العودة للأعلى -->
+     <!-- نافذة الحجز المنبثقة -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeBookingModal()">&times;</span>
+            <h2>احجز سيارتك</h2>
+            <div id="modal-car-info" class="modal-car-info"></div>
+            <form id="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>الاسم الكامل *</label>
+                        <input type="text" id="booking-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهاتف *</label>
+                        <input type="tel" id="booking-phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>البريد الإلكتروني *</label>
+                        <input type="email" id="booking-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>رقم الهوية/الإقامة *</label>
+                        <input type="text" id="booking-id" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>موقع الاستلام *</label>
+                        <select id="modal-pickup-location" required>
+                            <option value="">اختر الموقع</option>
+                            <option value="riyadh">الرياض</option>
+                            <option value="jeddah">جدة</option>
+                            <option value="dammam">الدمام</option>
+                            <option value="mecca">مكة</option>
+                            <option value="medina">المدينة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الاستلام *</label>
+                        <input type="date" id="modal-pickup-date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>موقع التسليم *</label>
+                        <select id="modal-dropoff-location" required>
+                            <option value="">اختر الموقع</option>
+                            <option value="riyadh">الرياض</option>
+                            <option value="jeddah">جدة</option>
+                            <option value="dammam">الدمام</option>
+                            <option value="mecca">مكة</option>
+                            <option value="medina">المدينة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ التسليم *</label>
+                        <input type="date" id="modal-dropoff-date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>خدمات إضافية</label>
+                    <div class="extras-grid">
+                        <label class="extra-item">
+                            <input type="checkbox" name="extras" value="insurance"> تأمين شامل (+100 ريال/يوم)
+                        </label>
+                        <label class="extra-item">
+                            <input type="checkbox" name="extras" value="gps"> جهاز GPS (+50 ريال/يوم)
+                        </label>
+                        <label class="extra-item">
+                            <input type="checkbox" name="extras" value="child-seat"> مقعد أطفال (+30 ريال/يوم)
+                        </label>
+                        <label class="extra-item">
+                            <input type="checkbox" name="extras" value="driver"> سائق خاص (+300 ريال/يوم)
+                        </label>
+                    </div>
+                </div>
+                <div class="booking-summary">
+                    <h3>ملخص الحجز</h3>
+                    <div class="summary-item">
+                        <span>عدد الأيام:</span>
+                        <span id="rental-days">0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>سعر الإيجار:</span>
+                        <span id="rental-price">0 ريال</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>الخدمات الإضافية:</span>
+                        <span id="extras-price">0 ريال</span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>الإجمالي:</span>
+                        <span id="total-price">0 ريال</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- زر العودة للأعلى -->
     <a href="#home" class="back-to-top">
         <i class="fas fa-arrow-up"></i>
     </a>
     
+    <script src="js/booking.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

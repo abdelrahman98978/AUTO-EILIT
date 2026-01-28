@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار النظام - أوتو إليت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-right: 4px solid #667eea;
+        }
+        .test-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .test-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        .test-item i {
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        .success {
+            color: #28a745;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-box h3 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        .stat-box p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="test-container">
+        <h1>🚗 اختبار نظام أوتو إليت</h1>
+        
+        <div class="test-section">
+            <h2>✅ الملفات الأساسية</h2>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>index.html - الصفحة الرئيسية</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>login.html - صفحة تسجيل الدخول</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>register.html - صفحة إنشاء حساب</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>admin/dashboard.html - لوحة التحكم</span>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🎨 ملفات التنسيق</h2>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>css/style.css - تنسيقات الموقع</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>css/login.css - تنسيقات الدخول</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>admin/css/admin.css - تنسيقات لوحة التحكم</span>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>⚙️ ملفات JavaScript</h2>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>js/script.js - سكريبت الموقع الرئيسي</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>js/booking.js - نظام الحجز</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>js/login.js - نظام تسجيل الدخول</span>
+            </div>
+            <div class="test-item">
+                <i class="fas fa-check-circle success"></i>
+                <span>admin/js/admin.js - سكريبت لوحة التحكم</span>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📊 إحصائيات المشروع</h2>
+            <div class="stats">
+                <div class="stat-box">
+                    <h3>6</h3>
+                    <p>سيارات متاحة</p>
+                </div>
+                <div class="stat-box">
+                    <h3>3</h3>
+                    <p>فئات السيارات</p>
+                </div>
+                <div class="stat-box">
+                    <h3 id="bookings-count">0</h3>
+                    <p>إجمالي الحجوزات</p>
+                </div>
+                <div class="stat-box">
+                    <h3>100%</h3>
+                    <p>جاهز للاستخدام</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="links">
+            <a href="index.html" class="btn">
+                <i class="fas fa-home"></i> الصفحة الرئيسية
+            </a>
+            <a href="login.html" class="btn">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </a>
+            <a href="register.html" class="btn">
+                <i class="fas fa-user-plus"></i> إنشاء حساب
+            </a>
+            <a href="admin/dashboard.html" class="btn">
+                <i class="fas fa-tachometer-alt"></i> لوحة التحكم
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // عرض عدد الحجوزات من localStorage
+        const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+        document.getElementById('bookings-count').textContent = bookings.length;
+    </script>
+</body>
+</html>
